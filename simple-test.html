@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>插件测试页面</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>MD to Lark Doc 插件测试</h1>
+    
+    <h2>测试编辑器</h2>
+    <div id="test-editor" contenteditable="true" style="border: 1px solid #ccc; padding: 10px; min-height: 200px; width: 80%; margin: 10px 0;">
+        在这里测试插件功能...
+    </div>
+    
+    <h2>使用方法</h2>
+    <ol>
+        <li>打开浏览器插件</li>
+        <li>拖拽 test.md 文件到插件</li>
+        <li>点击"插入到飞书文档"</li>
+        <li>内容应该插入到上面的编辑器中</li>
+    </ol>
+    
+    <h2>调试信息</h2>
+    <button onclick="checkDebug()">检查调试信息</button>
+    <pre id="debug-info" style="background: #f5f5f5; padding: 10px; margin: 10px 0;"></pre>
+    
+    <script>
+        function checkDebug() {
+            const info = document.getElementById('debug-info');
+            const editors = document.querySelectorAll('[contenteditable="true"]');
+            
+            info.textContent = `
+找到可编辑元素数量: ${editors.length}
+当前URL: ${window.location.href}
+页面标题: ${document.title}
+用户代理: ${navigator.userAgent}
+
+可编辑元素详情:
+${Array.from(editors).map((el, i) => `
+  元素 ${i + 1}:
+  - 标签: ${el.tagName}
+  - ID: ${el.id}
+  - 类名: ${el.className}
+  - 是否可见: ${el.offsetWidth > 0 && el.offsetHeight > 0}
+  - 内容预览: ${el.textContent.substring(0, 50)}...
+`).join('\n')}
+            `;
+        }
+        
+        // 页面加载时自动检查
+        window.addEventListener('load', checkDebug);
+    </script>
+</body>
+</html>

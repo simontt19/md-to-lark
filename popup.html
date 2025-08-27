@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD to Lark Doc</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MD → Lark Doc</h1>
+      <p class="subtitle">将Markdown文件插入到飞书文档</p>
+    </header>
+
+    <div id="dropZone" class="drop-zone">
+      <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <p class="drop-text">拖拽 Markdown 文件到这里</p>
+      <p class="drop-subtext">或点击选择文件</p>
+      <input type="file" id="fileInput" accept=".md,.markdown" hidden>
+    </div>
+
+    <div id="preview" class="preview-container" style="display: none;">
+      <div class="file-info">
+        <span id="fileName" class="file-name"></span>
+        <button id="clearBtn" class="clear-btn">×</button>
+      </div>
+      <div class="preview-header">
+        <h3>预览</h3>
+        <div class="preview-tabs">
+          <button class="tab-btn active" data-tab="rendered">渲染</button>
+          <button class="tab-btn" data-tab="source">源码</button>
+        </div>
+      </div>
+      <div id="previewContent" class="preview-content">
+        <div id="renderedPreview" class="tab-content active"></div>
+        <div id="sourcePreview" class="tab-content"><pre></pre></div>
+      </div>
+    </div>
+
+    <div id="actions" class="actions" style="display: none;">
+      <div class="options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="includeImages" checked>
+          <span>包含图片</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="keepFormatting" checked>
+          <span>保留格式</span>
+        </label>
+      </div>
+      <button id="insertBtn" class="insert-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20m10-10H2"></path>
+        </svg>
+        插入到飞书文档
+      </button>
+    </div>
+
+    <div id="status" class="status-message" style="display: none;"></div>
+  </div>
+
+  <script src="lib/marked.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
